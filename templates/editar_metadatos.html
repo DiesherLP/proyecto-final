@@ -1,0 +1,42 @@
+{% extends "encabezado.html" %}
+
+{% block contenido %}
+<h1 class="mt-3">Editar Metadatos del Período: {{ metadatos.anio }}</h1>
+<p class="lead">Actualiza la información administrativa para el año de trabajo actual.</p>
+    
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="alert alert-{{ category }} mt-2">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+<form action="{{ url_for('editar_metadatos') }}" method="post">
+    
+    <div class="mb-3">
+        <label class="form-label">Nombre del Responsable:</label>
+        <input type="text" name="responsable" value="{{ metadatos.responsable }}" class="form-control" required>
+    </div>
+    
+    <div class="mb-3">
+        <label class="form-label">Municipio:</label>
+        <input type="text" name="municipio" value="{{ metadatos.municipio }}" class="form-control" required>
+    </div>
+    
+    <div class="mb-3">
+        <label class="form-label">Mes de Registro:</label>
+        <input type="text" name="mes" value="{{ metadatos.mes }}" class="form-control" placeholder="Ej: Enero, Enero-Febrero">
+    </div>
+    
+    <div class="mb-3">
+        <label class="form-label">Puesto de Salud:</label>
+        <input type="text" name="puesto_salud" value="{{ metadatos.puesto_salud }}" class="form-control" required>
+    </div>
+    
+    <button type="submit" class="btn btn-success">Guardar Metadatos</button>
+    <a href="{{ url_for('home') }}" class="btn btn-secondary">Cancelar</a>
+</form>
+{% endblock %}
